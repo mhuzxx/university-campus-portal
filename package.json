@@ -1,0 +1,31 @@
+{
+  "name": "university-original-vector-react",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "description": "University Campus synthetic-data web portal with Django API and Flutter mobile source",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "node tests/check-project.mjs",
+    "test:phase2": "node --test tests/phase2.mjs",
+    "test:phase3": "node --test tests/phase3.mjs",
+    "test": "npm run check && npm run test:phase2 && npm run test:phase3"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

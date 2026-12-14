@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F3F7FE" />
+  <meta name="description" content="University — Original Vector Recreation React frontend" />
+  <link rel="icon" type="image/svg+xml" href="/university-logo.svg" />
+  <title>University | Student Portal</title>
+  <style>
+    body{margin:0;background:#F3F7FE;font-family:'Segoe UI',Arial,sans-serif;color:#22456D}
+    .boot-note{max-width:550px;margin:9vh auto;padding:24px;background:white;border-radius:24px;box-shadow:0 14px 30px #6689b320}
+    .boot-note p{line-height:1.7}.boot-note a{color:#568FD6}
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="boot-note" id="boot-note" role="status">
+      <h1>University</h1>
+      <p>Loading React frontend…</p>
+      <p>Preview without installing anything: <a href="./preview.html">Open offline UI preview</a>.</p>
+    </div>
+  </div>
+  <noscript><div class="boot-note">JavaScript is required for the React frontend. <a href="./preview.html">Open preview</a>.</div></noscript>
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    // The old project rendered an unexplained blank screen. Keep a useful fallback.
+    window.addEventListener('load',function(){setTimeout(function(){
+      var root=document.getElementById('root');
+      if(root && root.querySelector('#boot-note')){
+        root.innerHTML='<div class="boot-note"><h1>University — React did not start</h1><p>Open F12 → Console for the exact error. In the project folder run <b>npm install</b> then <b>npm run dev</b>.</p><p><a href="./preview.html">Open working UI preview</a> · <a href="./university-logo.svg">Check vector logo</a></p></div>';
+      }
+    },3500)});
+  </script>
+</body>
+</html>

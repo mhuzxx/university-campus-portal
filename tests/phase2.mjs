@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { filterComplaints,makeDemoComplaint,applyDemoUpdate } from '../src/state/complaintUtils.js';
+import { complaints } from '../src/data/demo.js';
+
+assert.equal(filterComplaints(complaints).length,3);
+assert.equal(filterComplaints(complaints,{status:'Open'}).length,2);
+assert.equal(filterComplaints(complaints,{status:'Resolved'}).length,1);
+assert.equal(filterComplaints(complaints,{category:'IT Support'}).length,1);
+assert.equal(filterComplaints(complaints,{query:'cmp-1042'}).length,1);
+assert.equal(filterComplaints(complaints,{query:'LIBRARY'}).length,1);
+assert.equal(filterComplaints(complaints,{query:'xyz no match'}).length,0);
+const now=new Date('2026-10-29T09:00:00.000Z');
+const created=makeDemoComplaint({title:'Test Lab issue',description:'Lab equipment is not working',category:'IT Support',location:'Lab 7',department:'Computer Science',priority:'Normal',attachmentName:'photo.png'},'DEMO-001',now);
+assert.equal(created.status,'Submitted');
+assert.equal(created.unit,'Pending human review');
+assert.equal(created.department,'Computer Science');
+assert.equal(created.category,'IT Support');
+assert.equal(created.history.length,1);
+assert.equal(created.attachmentName,'photo.png');
+const updated=applyDemoUpdate(created,{status:'In Progress',category:'IT Support',unit:'IT Services',note:'Assigned to technician'},now);
+assert.equal(updated.unit,'IT Services');
+assert.equal(updated.history.length,2);
+assert.equal(created.unit,'Pending human review','Updates must not mutate previous state');
+assert.equal(updated.history[1].label,'In Progress');
+assert.equal(updated.category,'IT Support');
+console.log('PASS: Phase 2 demo filtering, creation, separation of category vs unit, and updates (17 assertions).');

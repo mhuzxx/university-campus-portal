@@ -1,0 +1,4 @@
+University React — Phase 2.1 Visual Polish
+Original Vector Recreation design unchanged
+Complaint status colors, transitions, reduced-motion support
+No backend, database or AI model

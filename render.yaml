@@ -1,0 +1,30 @@
+databases:
+  - name: university-campus-db
+    databaseName: university
+    user: university
+    plan: free
+
+services:
+  - type: web
+    name: university-campus-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py seed_reference_data && python manage.py bootstrap_deploy_admin && python manage.py collectstatic --noinput
+    startCommand: gunicorn university_backend.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/health/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: university-campus-db
+          property: connectionString
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DEPLOY_ADMIN_USERNAME
+        sync: false
+      - key: DEPLOY_ADMIN_PASSWORD
+        sync: false

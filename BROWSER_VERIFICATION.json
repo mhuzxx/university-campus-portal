@@ -1,0 +1,58 @@
+[
+  {
+    "viewport": 320,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  },
+  {
+    "viewport": 375,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  },
+  {
+    "viewport": 390,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  },
+  {
+    "viewport": 768,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  },
+  {
+    "viewport": 1024,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  },
+  {
+    "viewport": 1440,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  },
+  {
+    "viewport": 1920,
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "complaintFilter": "pass",
+    "darkTheme": "pass",
+    "reducedMotion": "pass"
+  }
+]

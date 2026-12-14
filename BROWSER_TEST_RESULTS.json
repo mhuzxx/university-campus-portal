@@ -1,0 +1,38 @@
+{
+  "DESKTOP": {
+    "width": 1440,
+    "height": 900,
+    "dashboardCards": 2,
+    "complaintStats": 4,
+    "trackingProgress": "75%",
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  "TABLET": {
+    "width": 768,
+    "height": 900,
+    "dashboardCards": 2,
+    "complaintStats": 4,
+    "trackingProgress": "75%",
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  "MOBILE": {
+    "width": 390,
+    "height": 844,
+    "dashboardCards": 2,
+    "complaintStats": 4,
+    "trackingProgress": "75%",
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  "SMALL_MOBILE": {
+    "width": 320,
+    "height": 720,
+    "dashboardCards": 2,
+    "complaintStats": 4,
+    "trackingProgress": "75%",
+    "horizontalOverflow": false,
+    "errors": []
+  }
+}

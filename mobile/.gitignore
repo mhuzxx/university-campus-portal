@@ -1,0 +1,10 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+android/local.properties
+android/.gradle/
+android/app/build/
+ios/Flutter/Generated.xcconfig

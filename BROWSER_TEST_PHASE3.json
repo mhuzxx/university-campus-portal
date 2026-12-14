@@ -1,0 +1,32 @@
+[
+  {
+    "viewport": 320,
+    "overflow_px": 0,
+    "errors": []
+  },
+  {
+    "viewport": 390,
+    "overflow_px": 0,
+    "errors": []
+  },
+  {
+    "viewport": 768,
+    "overflow_px": 0,
+    "errors": []
+  },
+  {
+    "viewport": 1024,
+    "overflow_px": 0,
+    "errors": []
+  },
+  {
+    "viewport": 1440,
+    "overflow_px": 0,
+    "errors": []
+  },
+  {
+    "viewport": 1920,
+    "overflow_px": 0,
+    "errors": []
+  }
+]

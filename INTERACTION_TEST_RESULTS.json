@@ -1,0 +1,11 @@
+{
+  "searchFilters": "passed",
+  "threeStepCreation": "passed",
+  "tracking": "passed",
+  "agentUpdate": "passed",
+  "dynamicCounts": "passed",
+  "fypNavigation": "passed",
+  "darkTheme": "passed",
+  "prefersReducedMotion": "passed",
+  "javascriptErrors": []
+}

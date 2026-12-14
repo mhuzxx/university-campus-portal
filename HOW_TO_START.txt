@@ -1,0 +1,25 @@
+UNIVERSITY CAMPUS — CURRENT LOCAL APP
+====================================
+
+START THE CONNECTED WEBSITE
+1. Install Node.js 22+ and Python 3.11+ if they are not already installed.
+2. Double-click START_WINDOWS.bat in this folder.
+3. On first run, the launcher creates the Python environment, installs missing packages, prepares the local database, and starts Django + React.
+4. Wait until the browser opens. The launcher checks both services first. Keep both University Campus server windows open while using the site.
+
+The website uses the existing University Campus frontend. Complaints, FYP, and staff sign-in have separate entry points. Public complaints need a name and roll number but no sign-in. Staff accounts are created by an administrator. On a fresh database, the launcher creates one local administrator and writes its one-time password to backend\.local-admin-credentials.txt.
+
+PORTS AND ERRORS
+- If port 5173 is busy, the launcher tries later ports and opens the working site itself. Use the browser it opens rather than guessing a port.
+- Django uses port 8000. If another application owns that port, close it and run START_WINDOWS.bat again.
+- If the launcher reports that the backend or React did not become ready, read the matching University Campus server window for the error.
+- Keep the two server windows open. To stop the site, close both windows.
+
+MANUAL START (if you do not want the launcher)
+1. Open a terminal in this folder.
+2. Start the backend: backend\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
+3. In another terminal in this folder, run: npm run dev
+4. Open the Local URL printed by Vite.
+
+LIMITS
+This is a local development system, not a live university service. Use synthetic data. A trained complaint classifier requires an approved, anonymized dataset; without one, submitted complaints remain in staff manual review. Student registration does not verify university identity.
