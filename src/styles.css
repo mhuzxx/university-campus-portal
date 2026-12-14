@@ -1274,3 +1274,38 @@ html[data-theme="dark"] .phase2-delete-button:hover:not(:disabled){background:#4
 .phase2-review-note strong{display:block;margin-bottom:5px;font-size:13px;font-weight:750;color:#397ac9;}
 .phase2-review-note p{margin:0;font-size:13px;line-height:1.55;overflow-wrap:anywhere;}
 html[data-theme="dark"] .phase2-review-note{background:#20334c;border-color:#3c506d;}
+
+/* Keep every signed-in workspace link visible instead of clipping the last tabs. */
+@media(min-width:1241px){
+ .dashboard-shell:not(.public-layout) .sidebar{grid-template-columns:112px minmax(0,1fr) minmax(135px,190px);grid-template-rows:auto auto;row-gap:6px}
+ .dashboard-shell:not(.public-layout) .sidebar-nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;width:100%;max-width:100%;gap:6px;overflow:visible;padding:3px 2px}
+ .dashboard-shell:not(.public-layout) .nav-button{flex:0 1 182px;width:182px;max-width:182px;min-width:150px;min-height:46px;padding:9px 10px;gap:8px;font-size:12.5px;white-space:normal;text-align:left}
+ .dashboard-shell:not(.public-layout) .nav-button svg{width:25px;height:25px;flex:0 0 25px}
+}
+@media(min-width:761px) and (max-width:1240px){
+ .dashboard-shell:not(.public-layout) .sidebar-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;overflow:visible}
+ .dashboard-shell:not(.public-layout) .nav-button{flex:0 1 182px;width:182px;max-width:220px;min-width:150px;white-space:normal;text-align:left}
+ .dashboard-shell:not(.public-layout) .nav-button svg{width:24px;height:24px;flex-basis:24px}
+}
+@media(max-width:760px){
+ .dashboard-shell:not(.public-layout) .sidebar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+ .dashboard-shell:not(.public-layout) .nav-button{width:100%;min-width:0;min-height:44px;padding:8px 9px;gap:7px;font-size:12px;white-space:normal;text-align:left}
+ .dashboard-shell:not(.public-layout) .nav-button svg{width:22px;height:22px;flex:0 0 22px}
+}
+@media(max-width:360px){.dashboard-shell:not(.public-layout) .sidebar-nav{grid-template-columns:minmax(0,1fr)}}
+
+/* Apply the public-menu sizing after the page-wide navigation styles. */
+@media(min-width:1441px){
+ .public-sidebar .sidebar-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,1080px);justify-self:center;gap:8px;overflow:visible}
+ .public-sidebar .nav-button{flex:initial;width:100%;min-width:0;min-height:52px;gap:8px;padding:9px 8px;font-size:13px;line-height:1.25}
+ .public-sidebar .nav-button svg{width:28px;height:28px;flex:0 0 28px;stroke-width:2}
+}
+@media(min-width:901px) and (max-width:1440px){
+ .public-sidebar{grid-template-columns:80px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 12px;padding:8px 14px}
+ .public-sidebar .brand{grid-column:1;grid-row:1;width:76px;height:50px}
+ .public-sidebar .brand-logo{width:76px;height:50px}
+ .public-sidebar .workspace-info{grid-column:2;grid-row:1;justify-self:end}
+ .public-sidebar .sidebar-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,1080px);justify-self:center;gap:8px;overflow:visible;padding:5px 2px 8px}
+ .public-sidebar .nav-button{flex:initial;width:100%;min-width:0;min-height:48px;padding:9px 8px;font-size:13px;gap:8px}
+ .public-sidebar .nav-button svg{width:27px;height:27px;flex-basis:27px;stroke-width:2}
+}
