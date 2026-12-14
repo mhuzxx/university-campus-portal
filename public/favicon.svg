@@ -1,5 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#347fca"/>
-  <circle cx="32" cy="30" r="21" fill="#fff" stroke="#cfe5ff" stroke-width="2"/>
-  <path d="M22 19v17c0 7 4 11 10 11s10-4 10-11V19h-5v17c0 4-2 6-5 6s-5-2-5-6V19z" fill="#285b96"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="82 28 86 86" role="img" aria-label="University U crest">
+  <defs>
+    <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#94C1E9"/>
+      <stop offset="1" stop-color="#6097CE"/>
+    </linearGradient>
+  </defs>
+  <circle cx="125" cy="70" r="36.5" fill="none" stroke="url(#ring)" stroke-width="3.15"/>
+  <text x="125" y="88" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="55" fill="#73A6DB" font-weight="400">U</text>
+  <g fill="none" stroke="#7DAFE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 89 C84 84 75 83 69 88 C63 93 66 101 72 103 C78 105 83 100 81 96 C79 91 74 94 76 98"/>
+    <path d="M87 96 C84 108 72 112 64 107 C58 104 57 98 61 95"/>
+    <path d="M89 104 C79 114 74 117 69 115" stroke-width="1.8"/>
+    <path d="M81 89 C80 81 75 77 70 77" stroke-width="1.85"/>
+    <path d="M76 107 C78 113 83 116 89 113" stroke-width="1.65"/>
+    <path d="M160 89 C166 84 175 83 181 88 C187 93 184 101 178 103 C172 105 167 100 169 96 C171 91 176 94 174 98"/>
+    <path d="M163 96 C166 108 178 112 186 107 C192 104 193 98 189 95"/>
+    <path d="M161 104 C171 114 176 117 181 115" stroke-width="1.8"/>
+    <path d="M169 89 C170 81 175 77 180 77" stroke-width="1.85"/>
+    <path d="M174 107 C172 113 167 116 161 113" stroke-width="1.65"/>
+  </g>
 </svg>
