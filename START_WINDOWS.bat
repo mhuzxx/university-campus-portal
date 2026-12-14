@@ -12,31 +12,67 @@ echo   UNIVERSITY CAMPUS - Backend + Frontend Launcher
 echo ======================================================
 echo.
 
+rem Install missing web stack runtimes on a new Windows PC when possible.
+set "HAS_WINGET="
+where winget >nul 2>&1
+if not errorlevel 1 set "HAS_WINGET=1"
+
 where node >nul 2>&1
 if errorlevel 1 (
-  echo ERROR: Node.js is not installed. Install Node.js LTS and try again.
-  pause
-  exit /b 1
+  if not defined HAS_WINGET goto :winget_missing
+  echo Node.js LTS is missing. Installing it with Windows Package Manager...
+  winget install --exact --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+  if errorlevel 1 goto :prerequisite_failed
+  call :refresh_path
 )
+where node >nul 2>&1
+if errorlevel 1 goto :node_missing_after_install
 where npm >nul 2>&1
-if errorlevel 1 (
-  echo ERROR: npm was not found. Reinstall Node.js LTS and try again.
-  pause
-  exit /b 1
+if errorlevel 1 goto :node_missing_after_install
+for /f "tokens=1 delims=v." %%V in ('node --version') do set "NODE_MAJOR=%%V"
+if %NODE_MAJOR% LSS 22 (
+  echo Node.js 22 or newer is required. Updating Node.js LTS...
+  winget upgrade --exact --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+  if errorlevel 1 winget install --exact --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+  if errorlevel 1 goto :prerequisite_failed
+  call :refresh_path
+  call :verify_node_version
+  if errorlevel 1 goto :node_version_too_old
 )
 
+set "PYTHON_CMD="
 where py >nul 2>&1
-if errorlevel 1 (
-  where python >nul 2>&1
-  if errorlevel 1 (
-    echo ERROR: Python 3.11 or newer is required for the backend.
-    pause
-    exit /b 1
-  )
-  set "PYTHON_CMD=python"
-) else (
-  set "PYTHON_CMD=py -3"
+if not errorlevel 1 (
+  py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)" >nul 2>&1
+  if not errorlevel 1 set "PYTHON_CMD=py -3"
 )
+if not defined PYTHON_CMD (
+  where python >nul 2>&1
+  if not errorlevel 1 (
+    python -c "import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)" >nul 2>&1
+    if not errorlevel 1 set "PYTHON_CMD=python"
+  )
+)
+if not defined PYTHON_CMD (
+  if not defined HAS_WINGET goto :winget_missing
+  echo Python 3.12 is missing. Installing it with Windows Package Manager...
+  winget install --exact --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
+  if errorlevel 1 goto :prerequisite_failed
+  call :refresh_path
+  where py >nul 2>&1
+  if not errorlevel 1 (
+    py -3.12 -c "import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)" >nul 2>&1
+    if not errorlevel 1 set "PYTHON_CMD=py -3.12"
+  )
+  if not defined PYTHON_CMD (
+    where python >nul 2>&1
+    if not errorlevel 1 (
+      python -c "import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)" >nul 2>&1
+      if not errorlevel 1 set "PYTHON_CMD=python"
+    )
+  )
+)
+if not defined PYTHON_CMD goto :python_missing_after_install
 
 if not exist "backend\.venv\Scripts\python.exe" (
   echo Creating the backend's local Python environment...
@@ -53,7 +89,7 @@ if errorlevel 1 (
 
 if not exist "node_modules\vite\bin\vite.js" (
   echo Installing frontend packages. This is needed only on first setup.
-  call npm install
+  call npm ci
   if errorlevel 1 goto :setup_failed
 )
 
@@ -152,6 +188,46 @@ if not errorlevel 1 (
   exit /b 0
 )
 call npm run dev -- --host 127.0.0.1 --port %~2 --strictPort
+exit /b
+
+:winget_missing
+echo ERROR: Windows Package Manager (winget) is not available.
+echo Install or update App Installer from Microsoft Store, then run START_WINDOWS.bat again.
+start "" "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1"
+pause
+exit /b 1
+
+:node_missing_after_install
+echo ERROR: Node.js or npm is still unavailable after installation.
+echo Restart Windows or install Node.js LTS manually, then run this launcher again.
+pause
+exit /b 1
+
+:node_version_too_old
+echo ERROR: The installed Node.js is still older than version 22 after the update attempt.
+echo Update Node.js LTS manually, then run this launcher again.
+pause
+exit /b 1
+
+:verify_node_version
+for /f "tokens=1 delims=v." %%V in ('node --version') do if %%V LSS 22 exit /b 1
+exit /b 0
+
+:python_missing_after_install
+echo ERROR: Python 3.11 or newer is still unavailable after installation.
+echo Restart Windows or install Python 3.12 manually, then run this launcher again.
+pause
+exit /b 1
+
+:prerequisite_failed
+echo.
+echo ERROR: A required runtime could not be installed.
+echo Check your internet connection and approve any Windows installer prompt, then try again.
+pause
+exit /b 1
+
+:refresh_path
+for /f "usebackq delims=" %%P in (`powershell.exe -NoProfile -Command "[Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')"`) do set "PATH=%%P;%PATH%"
 exit /b
 
 :setup_failed
