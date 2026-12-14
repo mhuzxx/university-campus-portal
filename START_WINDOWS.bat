@@ -31,6 +31,7 @@ where npm >nul 2>&1
 if errorlevel 1 goto :node_missing_after_install
 for /f "tokens=1 delims=v." %%V in ('node --version') do set "NODE_MAJOR=%%V"
 if %NODE_MAJOR% LSS 22 (
+  if not defined HAS_WINGET goto :node_version_too_old
   echo Node.js 22 or newer is required. Updating Node.js LTS...
   winget upgrade --exact --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
   if errorlevel 1 winget install --exact --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
